@@ -45,6 +45,7 @@ Open `game/index.html` in desktop Chrome — or run the server above and open ht
 - `game/src/inventory.js` — the two objects + select/use
 - `game/src/puzzles.js` — story-order progress + night clock
 - `game/src/renderScene.js` — the painted lamp room
+- `game/src/renderKeeper.js` — Old Keeper Bram, the NPC who remembers
 - `game/src/renderHud.js` — night meter, objective, dialogue, inventory, title
 - `game/src/renderJournal.js` — the keeper's journal page
 - `game/src/renderSettle.js` — the settlement screen
