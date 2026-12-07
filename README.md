@@ -51,7 +51,7 @@ Open `game/index.html` in desktop Chrome — or run the server above and open ht
 - `game/src/renderSettle.js` — the settlement screen
 - `game/src/audio.js` — WebAudio synth blips; `game/src/random.js` — seeded RNG
 - `main.ts` — hands the entry in (copies `game/` + `screenshots/` to the output dir, writes `dossier.json`)
-- `screenshots/` — four real renders taken in headless Chrome (cover first)
+- `screenshots/` — four real renders taken in headless Chrome (cover, dawn-fail, journal, settlement)
 
 ## License
 

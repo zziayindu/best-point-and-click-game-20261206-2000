@@ -1,7 +1,7 @@
 // TIDELAMP — main loop and state machine.
 // One job: own the game state, route input, and draw the right screen.
 
-import { HOTSPOTS } from './config.js';
+import { HOTSPOTS, FAIL_TIPS } from './config.js';
 import { bramLine } from './dialogue.js';
 import { selectItem } from './inventory.js';
 import {
@@ -247,9 +247,25 @@ function applyShot() {
   } else if (shot === 'journal') {
     game.mem.metBram = true;
     game.mem.stormWarned = true;
+    game.mem.oilTaken = true;
+    game.mem.keyTaken = true;
+    game.mem.lampOiled = true;
     game.mem.clockWound = true;
+    game.inv.items.find((it) => it.id === 'oilcan').taken = true;
+    game.inv.items.find((it) => it.id === 'brasskey').taken = true;
+    game.stepsDone = 2;
+    game.hoursLeft = 7;
     game.screen = 'journal';
     game.journalOpen = true;
+    refreshDialogue();
+    refreshJournal(game);
+  } else if (shot === 'fail') {
+    game.mem.oilTaken = true;
+    game.hoursLeft = 0;
+    game.won = false;
+    game.failCause = 'DAWN CAME — the lamp was never oiled';
+    game.failTip = FAIL_TIPS.lamp;
+    game.screen = 'settle';
     refreshJournal(game);
   } else if (shot === 'settle' || shot === 'end') {
     game.mem.oilTaken = true;

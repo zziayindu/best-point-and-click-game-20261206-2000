@@ -2,7 +2,7 @@
 // One job: decide whether an action advances the story, and count the night.
 
 import { NIGHT_HOURS, WRONG_USE, FAIL_TIPS } from './config.js';
-import { freshMemory } from './dialogue.js';
+import { freshMemory, stormWarning } from './dialogue.js';
 import { freshInventory, takeItem, hasItem } from './inventory.js';
 
 export const STEPS = ['oil', 'wind', 'align', 'light'];
@@ -78,7 +78,7 @@ export function useOn(game, hotspotId) {
   }
   if (hotspotId === 'stormglass') {
     spendHour(game);
-    game.mem.stormWarned = true;
+    stormWarning(game.mem);
     return { ok: true, say: 'The storm glass is cloudy at the bottom. A gale is coming, but not yet.', sound: 'click' };
   }
   if (hotspotId === 'window') {
@@ -123,8 +123,6 @@ export function useOn(game, hotspotId) {
     setBanner(game, 'CLOCKWORK WOUND — the gears tick, steady as a heart');
     return { ok: true, say: 'You turn the key slow. The gears wake, one by one, and the lamp room begins to tick.', sound: 'success' };
   }
-
-  if (hotspotId === 'lamp' || hotspotId === 'lens') return { ok: false, say: '' };
 
   return { ok: false, say: 'Nothing happens.' };
 }

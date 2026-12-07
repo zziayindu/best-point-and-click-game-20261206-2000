@@ -17,7 +17,8 @@ export function renderJournal(ctx, game) {
   ctx.fillText("KEEPER'S JOURNAL", 290, 120);
   ctx.font = 'italic 16px Georgia, serif';
   ctx.fillStyle = '#6a5a3a';
-  ctx.fillText('Bram wrote it all down. The clues you have found are inked in — the rest are still blank.', 290, 148);
+  const allFound = game.cluesFound >= JOURNAL_ENTRIES.length;
+  ctx.fillText(allFound ? 'Bram wrote it all down. All four entries inked — the order is clear.' : 'Bram wrote it all down. The clues you have found are inked in — the rest are still blank.', 290, 148);
   let y = 190;
   for (const entry of JOURNAL_ENTRIES) {
     const found = entry.found || game.journalFound.has(entry.id);
